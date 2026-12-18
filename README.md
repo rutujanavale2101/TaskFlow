@@ -53,7 +53,7 @@ The application helps users organize and manage their daily tasks by creating, v
 
 ## 5. Project Structure
 
-```text
+text
 TaskFlow/
 │
 ├── backend/
@@ -79,13 +79,13 @@ TaskFlow/
 ├── .env.example
 ├── .gitignore
 └── README.md
-```
+
 
 ## 6. Application Architecture
 
 TaskFlow follows a MERN stack architecture:
 
-```text
+text
 React Frontend (Vite)
        |
        | HTTP Requests (REST API)
@@ -95,7 +95,7 @@ Node.js + Express.js Backend
        | Mongoose
        v
 MongoDB Atlas Database
-```
+
 
 ### Application Workflow
 
@@ -116,72 +116,69 @@ MongoDB Atlas Database
 
 ### Step 1: Clone the Repository
 
-```bash
+bash
 git clone https://github.com/rutujanavale2101/TaskFlow.git
 cd TaskFlow
-```
+
 
 ### Step 2: Install Backend Dependencies
 
-```bash
+bash
 npm install --prefix backend
-```
+
 
 ### Step 3: Install Frontend Dependencies
 
-```bash
+bash
 npm install --prefix frontend
-```
+
 
 ### Step 4: Configure Environment Variables
 
-Create a `.env` file in the root project directory.
+Create a ".env" file in the root project directory.
 
 Add the following:
 
-```env
+"env
 MONGO_URI=YOUR_MONGODB_ATLAS_CONNECTION_STRING
-PORT=5000
-```
+PORT=5000"
 
-Replace the placeholder with your own MongoDB Atlas connection string.
 
-**Important:** Never publish your real database credentials or `.env` file on GitHub.
+
+
 
 ### Step 5: Run the Backend
 
 Open a terminal:
 
-```bash
+"bash
 cd backend
 npm run dev
-```
+"
 
 Backend URL:
 
-`http://localhost:5000`
+"http://localhost:5000"
 
 ### Step 6: Run the Frontend
 
 Open a second terminal in the TaskFlow root directory:
 
-```bash
-npm run dev --prefix frontend
-```
-
+"bash
+npm run dev --prefix frontend"
 Frontend URL:
 
-`http://localhost:5173`
+"http://localhost:5173"
 
 ## 8. REST API Endpoints
 
 | HTTP Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/tasks` | Retrieve all tasks |
-| GET | `/api/tasks/:id` | Retrieve a task by ID |
-| POST | `/api/tasks` | Create a new task |
-| PUT | `/api/tasks/:id` | Update a task |
-| DELETE | `/api/tasks/:id` | Delete a task |
+| GET | '/api/tasks' | Retrieve all tasks |
+| GET | '/api/tasks/:id' | Retrieve a task by ID |
+| POST | '/api/tasks' | Create a new task |
+| PUT | '/api/tasks/:id' | Update a task |
+| DELETE | '/api/tasks/:id' | Delete a task |
 
 ## 9. Database Model
 
@@ -216,9 +213,8 @@ The application was tested locally to verify its main features and functionality
 
 Ran the frontend production build successfully using:
 
-```bash
-npm run build --prefix frontend
-```
+"bash
+npm run build --prefix frontend"
 
 The production build completed successfully.
 
@@ -247,8 +243,6 @@ Verified the changes by running the production build successfully and manually t
 Code0 assisted with development and code improvements. The generated changes were reviewed, the production build was executed, and application features were manually tested to verify the results.
 
 ## 12. Known Limitations
-
-- User authentication and authorization are not currently implemented.
 - The application currently focuses on core task management functionality.
 - A configured MongoDB Atlas connection is required to store task data.
 - The application is currently intended to run locally and does not include a live deployment.
