@@ -34,6 +34,7 @@ The application helps users organize and manage their daily tasks by creating, v
 - Persistent data storage using MongoDB Atlas.
 - Responsive user interface.
 - Loading, empty, and error states.
+- Form validation and clear filter functionality.
 
 ## 4. Technologies Used
 
@@ -48,7 +49,7 @@ The application helps users organize and manage their daily tasks by creating, v
 | Mongoose | MongoDB object modeling |
 | Git | Version control |
 | GitHub | Source code hosting |
-| CodeZero | AI-assisted development |
+| Code0 | AI-assisted development |
 
 ## 5. Project Structure
 
@@ -80,7 +81,32 @@ TaskFlow/
 └── README.md
 ```
 
-## 6. Installation and Setup
+## 6. Application Architecture
+
+TaskFlow follows a MERN stack architecture:
+
+```text
+React Frontend (Vite)
+       |
+       | HTTP Requests (REST API)
+       v
+Node.js + Express.js Backend
+       |
+       | Mongoose
+       v
+MongoDB Atlas Database
+```
+
+### Application Workflow
+
+1. The user interacts with the React frontend to create, view, update, or delete tasks.
+2. The frontend sends HTTP requests to the Express.js REST API.
+3. The backend processes requests and validates task data.
+4. Mongoose communicates with MongoDB Atlas to store and retrieve task information.
+5. The backend returns JSON responses to the frontend.
+6. The frontend updates the dashboard to display the latest task information.
+
+## 7. Installation and Setup
 
 ### Prerequisites
 
@@ -91,7 +117,7 @@ TaskFlow/
 ### Step 1: Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/rutujanavale2101/TaskFlow.git
 cd TaskFlow
 ```
 
@@ -111,14 +137,16 @@ npm install --prefix frontend
 
 Create a `.env` file in the root project directory.
 
-Add:
+Add the following:
 
 ```env
 MONGO_URI=YOUR_MONGODB_ATLAS_CONNECTION_STRING
 PORT=5000
 ```
 
-Replace the placeholder with your own MongoDB Atlas connection string. Never publish your real database credentials.
+Replace the placeholder with your own MongoDB Atlas connection string.
+
+**Important:** Never publish your real database credentials or `.env` file on GitHub.
 
 ### Step 5: Run the Backend
 
@@ -145,72 +173,101 @@ Frontend URL:
 
 `http://localhost:5173`
 
-## 7. REST API Endpoints
+## 8. REST API Endpoints
 
 | HTTP Method | Endpoint | Description |
 |---|---|---|
-| GET | /api/tasks | Retrieve all tasks |
-| GET | /api/tasks/:id | Retrieve a task by ID |
-| POST | /api/tasks | Create a new task |
-| PUT | /api/tasks/:id | Update a task |
-| DELETE | /api/tasks/:id | Delete a task |
+| GET | `/api/tasks` | Retrieve all tasks |
+| GET | `/api/tasks/:id` | Retrieve a task by ID |
+| POST | `/api/tasks` | Create a new task |
+| PUT | `/api/tasks/:id` | Update a task |
+| DELETE | `/api/tasks/:id` | Delete a task |
 
-## 8. Database Model
+## 9. Database Model
 
-The Task model includes:
+The Task model includes the following fields:
 
-- Title
-- Description
-- Status
-- Priority
-- Due date
-- Created and updated timestamps
+- **Title:** Task name (required).
+- **Description:** Additional task details.
+- **Status:** Pending, In Progress, or Completed.
+- **Priority:** Low, Medium, or High.
+- **Due Date:** Task deadline.
+- **Timestamps:** Automatically records creation and update dates.
 
-## 9. Testing
+MongoDB Atlas is used to store task information persistently.
 
-The following functionality has been manually tested:
+## 10. Testing and Verification
 
-1. Creating tasks.
-2. Viewing task details.
-3. Updating task information.
-4. Deleting tasks.
-5. Searching tasks.
-6. Changing task status and priority.
-7. Verifying data persistence after refreshing the application.
-8. MongoDB Atlas connectivity.
+The application was tested locally to verify its main features and functionality.
 
-## 10. AI-Assisted Development Experience
+### Tests Performed
 
-CodeZero was used as an AI-assisted development tool during the development process.
+- **Create Task:** Verified that new tasks can be created successfully.
+- **View Task:** Checked that task details are displayed correctly.
+- **Update Task:** Verified that existing task information can be edited and saved.
+- **Delete Task:** Checked that tasks can be deleted successfully.
+- **Search:** Tested searching for tasks by title.
+- **Filters:** Verified status and priority filters and clear-filter functionality.
+- **Form Validation:** Checked that empty or whitespace-only task titles are not accepted.
+- **Data Persistence:** Refreshed the application and checked that saved tasks remained available.
+- **Dialog Interaction:** Tested Escape-key handling and keyboard interactions.
+
+### Build Verification
+
+Ran the frontend production build successfully using:
+
+```bash
+npm run build --prefix frontend
+```
+
+The production build completed successfully.
+
+## 11. AI-Assisted Development Experience
+
+Code0 was used as an AI-assisted development tool during the development and improvement of TaskFlow. The generated changes were reviewed and independently verified.
 
 ### Development Activities
 
 **Activity 1: Backend CRUD API Development**
 
-Used CodeZero to assist with implementing task API routes for creating, reading, updating, and deleting tasks. Reviewed the generated code and checked the backend implementation.
+Used Code0 to assist with implementing task API routes for creating, reading, updating, and deleting tasks. Reviewed the generated code and checked the backend implementation.
 
 **Activity 2: React Frontend Development**
 
-Used CodeZero to assist with building the React frontend, dashboard, task management interface, and responsive styling. Independently checked the frontend build and application.
-
-**Activity 3: Additional CodeZero Work**
-
-Add a third genuine CodeZero activity here after completing and verifying it. Describe the task, what CodeZero assisted with, and how you independently verified the result.
+Used Code0 to assist with building the React frontend, dashboard, task management interface, and responsive styling. Independently checked the frontend build and application.
 
 **Activity 3: UI Workflow and Accessibility Improvements**
 
-Used CodeZero to improve the TaskFlow dashboard by adding trimmed-title validation, save-state protection, active navigation updates, clear-filter functionality, and clearer loading and error messages. Improved dialog keyboard accessibility with Escape handling, focus trapping, and focus restoration. Also refined tablet and mobile layouts.
+Used Code0 to improve the TaskFlow dashboard by adding trimmed-title validation, save-state protection, active navigation updates, clear-filter functionality, and clearer loading and error messages. Improved dialog keyboard accessibility with Escape handling, focus trapping, and focus restoration. Also refined tablet and mobile layouts.
 
 Verified the changes by running the production build successfully and manually testing the updated application.
 
-## 11. Future Enhancements
+### Independent Verification
+
+Code0 assisted with development and code improvements. The generated changes were reviewed, the production build was executed, and application features were manually tested to verify the results.
+
+## 12. Known Limitations
+
+- User authentication and authorization are not currently implemented.
+- The application currently focuses on core task management functionality.
+- A configured MongoDB Atlas connection is required to store task data.
+- The application is currently intended to run locally and does not include a live deployment.
+
+## 13. Future Enhancements
 
 - User authentication and authorization.
 - Task categories and labels.
 - Advanced filtering and sorting.
 - Notifications and reminders.
 
+## 14. Conclusion
 
-## 12. Conclusion
+TaskFlow demonstrates the development of a full-stack task management application using the MERN stack. It provides essential task management functionality through REST APIs, MongoDB Atlas integration, and an interactive React interface.
 
-TaskFlow demonstrates the development of a full-stack task management application using the MERN stack. It provides essential task management functionality with a cloud database, REST APIs, and an interactive React interface.
+This project provided practical experience in frontend development, backend API development, database integration, application testing, version control, and AI-assisted software development.
+
+## 15. Application Demo
+
+Watch the TaskFlow application demonstration:
+
+[Watch TaskFlow Project Demonstration](https://drive.google.com/file/d/10OvA9Am4SzsHXmxxo5OA8oYP0G1UlGmI/view?usp=drivesdk)
