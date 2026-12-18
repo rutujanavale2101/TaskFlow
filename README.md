@@ -55,30 +55,52 @@ The application helps users organize and manage their daily tasks by creating, v
 
 text
 TaskFlow/
-│
-├── backend/
+│├── backend/
+
 │   ├── config/
+
 │   │   └── db.js
+
 │   ├── models/
+
 │   │   └── Task.js
+
 │   ├── routes/
+
 │   │   └── taskRoutes.js
+
 │   ├── server.js
+
 │   └── package.json
+
 │
+
 ├── frontend/
+
 │   ├── src/
+
 │   │   ├── App.jsx
+
 │   │   ├── api.js
+
 │   │   ├── main.jsx
+
 │   │   └── styles.css
+
 │   ├── index.html
+
 │   ├── vite.config.js
+
 │   └── package.json
+
 │
+
 ├── .env.example
+
 ├── .gitignore
+
 └── README.md
+
 
 
 ## 6. Application Architecture
